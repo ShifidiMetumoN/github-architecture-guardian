@@ -1,0 +1,35 @@
+version: 1
+
+architecture:
+  layers:
+    - name: domain
+      paths:
+        - "src/domain/**"
+    - name: application
+      paths:
+        - "src/application/**"
+    - name: infrastructure
+      paths:
+        - "src/infrastructure/**"
+
+policies:
+  - id: LAYER-001
+    name: Domain Isolation
+    description: Domain must remain pure and independent.
+    severity: HIGH
+    enforcement: FAIL
+    adr: ADR-002
+    type: LAYER_CONSTRAINT
+    forbiddenDependencies:
+      - from: domain
+        to: infrastructure
+      - from: domain
+        to: application
+
+  - id: LAYER-002
+    name: No Circular Dependencies
+    description: Cycles increase coupling and architectural fragility.
+    severity: CRITICAL
+    enforcement: FAIL
+    adr: ADR-001
+    type: CIRCULAR
